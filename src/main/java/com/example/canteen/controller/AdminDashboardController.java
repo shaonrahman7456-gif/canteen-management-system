@@ -6,6 +6,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class AdminDashboardController {
 
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/welcome";
+    }
+
     // @Autowired
     // private ProductService productService;
 
@@ -49,3 +54,4 @@ public String showWelcomePage() {
 }
   
 }
+

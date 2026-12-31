@@ -3,6 +3,7 @@
   const slug = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   function fallback(img) {
     if (!(img instanceof HTMLImageElement) || img.dataset.fallbackStage==='2') return;
+    if(img.classList.contains('payment-brand')){img.hidden=true;return;}
     const name=img.dataset.foodName||img.closest('[data-name]')?.dataset.name||img.alt;
     const id=slug(name);
     if (known.has(id)&&img.dataset.fallbackStage!=='1'&&!img.src.endsWith('/'+id+'.jpg')) {
@@ -19,7 +20,7 @@
       const o=selected.selectedOptions[0]; if(!o||!o.value)return;
       delete preview.dataset.fallbackStage;preview.classList.remove('placeholder-photo');
       preview.dataset.foodName=o.dataset.name;preview.alt=o.dataset.name;preview.src='/display-image?id='+encodeURIComponent(o.value);
-      ['name','price','category','rating'].forEach(k=>{const field=document.getElementById(k);if(field && o.dataset[k]!=null)field.value=o.dataset[k];});
+      ['name','price','category','rating','originalPrice'].forEach(k=>{const field=document.getElementById(k);if(field)field.value=o.dataset[k]??'';});
     }
     selected.addEventListener('change',sync);sync();
   }

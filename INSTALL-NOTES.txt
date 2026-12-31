@@ -1,10 +1,6 @@
-CANTEEN PREMIUM V3
-Apply the ZIP in the project root containing pom.xml. It is cumulative from Interactive Pro V2.
-Keep existing application.properties, pom.xml, Dockerfile, database credentials and Render variables.
-If you verified Google Search Console by an HTML meta tag, copy the existing google-site-verification tag from welcome.html and restore it inside the new head after extraction.
-Before overwriting local project files, commit or back up changes. Run a local Maven build, review the git diff and then push to main.
+CANTEEN GREEN PRO V4 — cumulative upgrade
+Extract into existing project directory containing pom.xml. Keep pom.xml, application.properties, Dockerfile and existing Render environment variables. Back up or commit local changes before extraction. Restore any Google Search Console verification meta tag from your previous welcome.html if present.
 
-Admin dashboard displays actual database totals on authenticated dashboard requests. "Order value" sums non-cancelled orders, not verified payments/revenue; chart groups by saved order dates.
-Mobile payment references are manual; this upgrade does not integrate a payment gateway.
-Order progress shows the existing saved status when the page loads; it is not live streaming.
-The upgrade does not replace the existing authentication or checkout backend, and is not a production security audit.
+The first startup refreshes only these 32 matched menu names (case insensitive), lowering prices to the targets in src/main/resources/demo-menu/refresh-v4.tsv, never increasing an already lower price. It replaces their existing image BLOBs with generated white-background illustrations; BACK UP the database first if you want to preserve the old menu photos/prices. The refresh does not modify quantities, categories, or historical order records. The original price for eight offers is the actual preceding price when it is higher. A migration marker prevents later restarts from overwriting your changes. To skip the one-time refresh, set CANTEEN_MENU_REFRESH=false before the first start. Hibernate ddl-auto=update must remain enabled for the new nullable original_price column. Admin can edit regular (pre-discount) and sale prices. Previously open carts may still reflect saved line totals; verify before checkout.
+The images illustrate food, not actual photographs of your canteen. No invented customer reviews were added. Signed-in customers can submit written reviews and ratings; the existing menu rating field is admin-managed. Payment logos are externally linked, with label fallback if unavailable. bKash/Nagad are manual payment references, NOT integrated payment gateways.
+Build locally with mvn clean package -DskipTests, then commit/push to main and check Render logs. This archive does not change deployment configuration or include credentials. Existing auth/checkout backend has not undergone a security audit. Static checks performed; full Maven runtime test requires your environment.

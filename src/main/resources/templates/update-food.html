@@ -7,7 +7,7 @@
             <div class="form-group">
                 <label for="foodId">Select Food</label>
                 <select id="foodId" name="foodId" required>
-                    <option th:each="food : ${foods}" th:value="${food.id}" th:text="${food.name}" th:attr="data-name=${food.name},data-price=${food.price},data-category=${food.category.id},data-rating=${food.rating}"></option>
+                    <option th:each="food : ${foods}" th:value="${food.id}" th:text="${food.name}" th:attr="data-name=${food.name},data-price=${food.price},data-original-price=${food.originalPrice},data-category=${food.category.id},data-rating=${food.rating}"></option>
                 </select>
                 <img id="selectedFoodPreview" class="admin-food-preview" src="/images/canteen-hero.jpg" alt="Selected food preview">
             </div>
@@ -17,10 +17,10 @@
             </div>
             <div class="form-group">
                 <label for="price">Price</label>
-                <input type="number" id="price" name="price" required>
+                <input type="number" id="price" name="price" step="0.01" min="0" required>
             </div>
             <div class="form-group">
-                <label for="category">Category</label>
+                <label for="originalPrice">Regular price (optional, before discount)</label><input type="number" id="originalPrice" name="originalPrice" step="0.01" min="0"></div><div class="form-group"><label for="category">Category</label>
                 <select id="category" name="category" required>
                     <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
                 </select>

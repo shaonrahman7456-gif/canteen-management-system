@@ -28,6 +28,10 @@ public class Food {
     @Column(nullable = false)
     private Double price;
 
+    // Optional previous menu price for an active offer. Current price is always charged.
+    @Column(name = "original_price")
+    private Double originalPrice;
+
     @Column(nullable = false)
     private Integer rating;
 
@@ -70,6 +74,14 @@ public class Food {
 
     public void setPrice(Double price) {
         this.price = price;
+    }
+
+    public Double getOriginalPrice() { return originalPrice; }
+    public void setOriginalPrice(Double originalPrice) { this.originalPrice = originalPrice; }
+
+    public int getDiscountPercent() {
+        if (originalPrice == null || price == null || originalPrice <= 0 || price < 0 || price >= originalPrice) return 0;
+        return (int) Math.floor((originalPrice - price) * 100 / originalPrice + 0.0000001);
     }
 
     public Integer getRating() {

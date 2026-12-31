@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const cards = [...grid.querySelectorAll('.market-food')];
   const chips = [...document.querySelectorAll('#categoryTiles [data-filter]')];
-  const search = $('foodSearch'), sort = $('foodSort'), available = $('inStock'), savedOnly = $('savedOnly');
+  const search = $('foodSearch'), sort = $('foodSort'), available = $('inStock'), savedOnly = $('savedOnly'), offers = $('offersOnly');
   const dialog = $('foodDetails');
   const descriptions = {
     'chicken biryani':'Aromatic spiced rice served with tender chicken, a satisfying classic lunch.',
@@ -40,7 +40,7 @@
     'cold coffee':'A chilled coffee drink with a creamy finish.',
     'strawberry milkshake':'A creamy strawberry-flavoured cold drink.'
   };
-  const categoryPhoto = {'rice & meals':'chicken-biryani','burgers & wraps':'chicken-burger','pizza & sides':'chicken-pizza','snacks':'singara','light meals':'garden-salad','beverages':'mango-juice','desserts':'chocolate-cake','breakfast':'paratha-egg'};
+  const categoryPhoto = {'lunch':'chicken-biryani','fast food':'chicken-burger','drinks':'mango-juice','rice & meals':'chicken-biryani','burgers & wraps':'chicken-burger','pizza & sides':'chicken-pizza','snacks':'singara','light meals':'garden-salad','beverages':'mango-juice','desserts':'chocolate-cake','breakfast':'paratha-egg'};
   const key = s => String(s || '').trim().toLocaleLowerCase();
   const description = card => descriptions[key(card.dataset.name)] || 'Explore this item from our ' + card.dataset.category + ' menu. Ask the canteen for preparation and ingredient details.';
   const money = n => '৳' + Number(n).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -74,6 +74,8 @@
   const query = new URLSearchParams(location.search);
   if(query.get('category')) { const found=chips.find(c=>key(c.dataset.filter)===key(query.get('category'))); if(found) category=found.dataset.filter; }
   document.querySelectorAll('[data-promo]').forEach(a=>a.addEventListener('click',()=>{ const found=chips.find(c=>key(c.dataset.filter)===key(a.dataset.promo)); category=found?found.dataset.filter:'all'; update(); }));
+  document.querySelectorAll('[data-promo-food],[data-offers-only]').forEach(a=>a.addEventListener('click',()=>{category='all';search.value=a.dataset.promoFood||'';available.checked=false;onlyFavorites=false;if(offers)offers.checked=a.hasAttribute('data-offers-only');syncFavorites();update();}));
+  if($('offers')&&!document.querySelector('.offer-card')) $('offers').hidden=true;
   function update() {
     const q=key(search.value);
     const compare={low:(a,b)=>Number(a.dataset.price)-Number(b.dataset.price),high:(a,b)=>Number(b.dataset.price)-Number(a.dataset.price),rating:(a,b)=>Number(b.dataset.rating)-Number(a.dataset.rating),name:(a,b)=>a.dataset.name.localeCompare(b.dataset.name)};
@@ -81,7 +83,7 @@
     let total=0;
     ordered.forEach(card=>{
       const d=card.dataset;
-      card.hidden= !((category==='all'||d.category===category) && key(d.name+' '+d.category+' '+description(card)).includes(q) && (!available.checked||Number(d.stock)>0) && (!onlyFavorites||favorites.has(d.id)));
+      card.hidden= !((category==='all'||d.category===category) && key(d.name+' '+d.category+' '+description(card)).includes(q) && (!available.checked||Number(d.stock)>0) && (!onlyFavorites||favorites.has(d.id)) && (!offers?.checked||Number(d.discount)>0));
       if(!card.hidden) total++;
       grid.append(card);
     });
@@ -89,9 +91,9 @@
     $('catalogEmpty').hidden=total!==0;
     chips.forEach(c=>{const on=c.dataset.filter===category;c.classList.toggle('selected',on);c.setAttribute('aria-pressed',String(on));});
   }
-  search.addEventListener('input',update);sort.addEventListener('change',update);available.addEventListener('change',update);
+  search.addEventListener('input',update);sort.addEventListener('change',update);available.addEventListener('change',update);offers?.addEventListener('change',update);
   savedOnly.addEventListener('click',()=>{onlyFavorites=!onlyFavorites;syncFavorites();update();});
-  $('clearFilters').addEventListener('click',()=>{category='all';search.value='';sort.value='default';available.checked=false;onlyFavorites=false;syncFavorites();update();});
+  $('clearFilters').addEventListener('click',()=>{category='all';search.value='';sort.value='default';available.checked=false;if(offers) offers.checked=false;onlyFavorites=false;syncFavorites();update();});
   function updateQty(){
     if(!activeCard||!$('detailQuantity')) return;
     const qty=$('detailQuantity'), max=Math.max(1,Number(activeCard.dataset.stock));
@@ -107,7 +109,7 @@
     delete $('detailImage').dataset.fallbackStage; $('detailImage').classList.remove('placeholder-photo'); $('detailImage').src=image.currentSrc||image.src;$('detailImage').alt=d.name;$('detailImage').dataset.foodName=d.name;
     $('detailDescription').textContent=description(card);$('detailRating').textContent='★ '+d.rating+' / 5';
     $('detailStock').textContent=Number(d.stock)>0?d.stock+' available':'Sold out';$('detailStock').classList.toggle('unavailable',Number(d.stock)<=0);
-    $('detailPrice').textContent=money(d.price);$('detailUnavailable').hidden=Number(d.stock)>0;
+    $('detailPrice').textContent=money(d.price);if($('detailSavings')){ $('detailSavings').hidden=!(Number(d.discount)>0);$('detailSavings').textContent=Number(d.discount)>0?'Save '+money(Number(d.originalPrice)-Number(d.price))+' • '+d.discount+'% off':''; } if($('detailReview')) $('detailReview').href=$('detailReview').dataset.loggedIn==='true'?'/reviews/add/'+encodeURIComponent(d.id):'/login';$('detailUnavailable').hidden=Number(d.stock)>0;
     if($('detailForm')){$('detailForm').hidden=Number(d.stock)<=0;$('detailId').value=d.id;$('detailQuantity').value=1;$('detailQuantity').max=Math.max(1,Number(d.stock));updateQty();}
     if($('detailLogin')) $('detailLogin').hidden=Number(d.stock)<=0;
     if(!dialog.open) dialog.showModal();

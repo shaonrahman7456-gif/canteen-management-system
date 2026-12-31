@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Submit a Review | Canteen</title><link rel="stylesheet" href="/css/styles.css"><script src="/js/site.js" defer></script></head>
 <body class="customer-page add-review"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><div class="container">
-        <h2>Submit a Review for <span th:text="${product.name}"></span></h2>
+        <p th:if="${param.invalid != null}" class="review-error">Choose 1–5 stars and enter a comment of up to 250 characters.</p><h2>Submit a Review for <span th:text="${product.name}"></span></h2>
         <img class="admin-food-preview" th:src="@{/display-image(id=${product.id})}" th:alt="${product.name}"><form action="/reviews" method="post">
             <input type="hidden" name="productId" th:value="${product.id}">
             <div class="form-group">
@@ -12,12 +12,12 @@
                     <option value="2">2 Stars</option>
                     <option value="3">3 Stars</option>
                     <option value="4">4 Stars</option>
-                    <option value="5">5 Stars</option>
+                    <option value="5" selected>5 Stars</option>
                 </select>
             </div>
             <div class="form-group">
                 <label for="comment">Comment</label>
-                <textarea id="comment" name="comment" rows="4" placeholder="Write your review here..."></textarea>
+                <textarea id="comment" name="comment" rows="4" required maxlength="250" placeholder="Write your review here..."></textarea>
             </div>
             <button type="submit" class="submit-button">Submit Review</button>
         </form>

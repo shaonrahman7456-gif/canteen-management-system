@@ -17,7 +17,7 @@
                     <tr th:each="item : ${order.items}">
                         <td><div class="table-food"><img th:src="@{/display-image(id=${item.food.id})}" th:alt="${item.food.name}"><strong th:text="${item.food.name}"></strong></div></td>
                         <td th:text="${item.quantity}"></td>
-                        <td th:text="${item.food.price * item.quantity}"></td>
+                        <td th:text="${item.totalPrice}"></td>
                     </tr>
                 </tbody>
             </table></div>

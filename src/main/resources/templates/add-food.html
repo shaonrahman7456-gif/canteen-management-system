@@ -10,7 +10,7 @@
             <label for="price">Price:</label>
             <input type="number" step="0.01" id="price" name="price" th:field="*{price}" required>
             
-            <label for="stock">Stock:</label>
+            <label for="originalPrice">Regular price (optional, before discount)</label><input type="number" id="originalPrice" th:field="*{originalPrice}" step="0.01" min="0"><label for="stock">Stock:</label>
             <input type="number" id="stock" name="stock" th:field="*{stock}" required>
             
             <label for="rating">Rating:</label>

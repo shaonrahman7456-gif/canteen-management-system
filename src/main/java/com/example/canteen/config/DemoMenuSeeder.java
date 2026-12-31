@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Component
+@org.springframework.core.annotation.Order(0)
 @ConditionalOnProperty(name = "canteen.demo.seed", havingValue = "true", matchIfMissing = true)
 public class DemoMenuSeeder implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(DemoMenuSeeder.class);

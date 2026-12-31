@@ -18,7 +18,7 @@
             <div th:each="item : ${order.items}" class="order-item order-item-photo"><img th:src="@{/display-image(id=${item.food.id})}" th:alt="${item.food.name}" loading="lazy"><div>
                 <h3 th:text="${item.food.name}"></h3>
                 <p>Quantity: <span th:text="${item.quantity}"></span></p>
-                <p>Price: <span th:text="${item.food.price} + ' BDT'"></span></p>
+                <p>Price: <span th:text="${(item.totalPrice / item.quantity)} + ' BDT'"></span></p>
                 <p>Total: <span th:text="${item.totalPrice} + ' BDT'"></span></p></div>
             </div>
         </div>

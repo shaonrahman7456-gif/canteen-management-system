@@ -13,10 +13,10 @@
   <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="foodSearch" type="search" placeholder="Search food, category..." aria-label="Search menu"></label>
   <label class="catalog-sort"><span>Sort by</span><select id="foodSort"><option value="default">Default</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Highest rating</option><option value="name">Name A–Z</option></select></label>
   <label class="catalog-toggle"><input type="checkbox" id="inStock"> In stock</label>
-  <button type="button" class="catalog-fav-filter" id="savedOnly" aria-pressed="false">♡ Saved <span id="savedCount">0</span></button>
+  <label class="catalog-toggle"><input type="checkbox" id="offersOnly"> Offers</label><button type="button" class="catalog-fav-filter" id="savedOnly" aria-pressed="false">♡ Saved <span id="savedCount">0</span></button>
 </div>
- <div class="market-grid" id="foodGrid"><th:block th:each="entry : ${foodsByCategory}"><article class="market-food" th:each="food : ${entry.value}" th:attr="data-id=${food.id},data-name=${food.name},data-category=${food.category.name},data-price=${food.price},data-stock=${food.stock},data-rating=${food.rating}">
-  <div class="market-photo">
+ <div class="market-grid" id="foodGrid"><th:block th:each="entry : ${foodsByCategory}"><article class="market-food" th:each="food : ${entry.value}" th:attr="data-id=${food.id},data-name=${food.name},data-category=${food.category.name},data-price=${food.price},data-original-price=${food.originalPrice},data-discount=${food.discountPercent},data-stock=${food.stock},data-rating=${food.rating}">
+  <div class="market-photo"><span class="deal-badge" th:if="${food.discountPercent gt 0}" th:text="${food.discountPercent} + '% OFF'">Offer</span>
     <button type="button" class="photo-details" data-details th:attr="aria-label='View details for ' + ${food.name}"><img th:src="@{/display-image(id=${food.id})}" th:alt="${food.name}" loading="lazy"></button>
     <button type="button" class="favorite-button" data-favorite aria-pressed="false" th:attr="aria-label='Save ' + ${food.name}">♡</button>
     <span class="market-stock" th:if="${food.stock le 0}">Sold out</span>
@@ -26,17 +26,17 @@
     <h3><button type="button" class="food-detail-name" data-details th:text="${food.name}">Food</button></h3>
     <p class="food-description" data-description></p>
     <div class="food-availability" th:classappend="${food.stock le 0} ? ' is-sold-out' : ''" th:text="${food.stock gt 0} ? ${food.stock} + ' available' : 'Sold out'">Available</div>
-    <div class="market-food-bottom"><strong th:text="'৳' + ${#numbers.formatDecimal(food.price,1,2)}">৳120</strong><span class="market-rating">★ <span th:text="${food.rating}">5</span></span></div>
+    <div class="market-food-bottom"><div class="price-stack"><del th:if="${food.discountPercent gt 0}" th:text="'৳' + ${#numbers.formatDecimal(food.originalPrice,1,2)}"></del><strong th:text="'৳' + ${#numbers.formatDecimal(food.price,1,2)}">৳120</strong></div><span class="market-rating">★ <span th:text="${food.rating}">5</span></span></div>
     <div class="card-actions"><button class="details-link" type="button" data-details>Details</button>
       <form th:if="${session.user != null and food.stock gt 0}" action="/add-to-cart" method="post"><input type="hidden" name="foodId" th:value="${food.id}"><input type="hidden" name="quantity" value="1"><button type="submit" class="market-order-btn">Add +</button></form>
       <a th:if="${session.user == null and food.stock gt 0}" class="market-order-btn" href="/login">Order →</a>
       <button th:if="${food.stock le 0}" disabled class="market-order-btn">Unavailable</button>
-    </div>
+    </div><a class="card-review" th:if="${session.user != null}" th:href="@{/reviews/add/{id}(id=${food.id})}">Write review</a><a class="card-review" th:if="${session.user == null}" href="/login">Sign in to review</a>
   </div>
 </article></th:block></div>
  <div class="empty-state" id="catalogEmpty" hidden><h2>No matching food</h2><p>Try changing your search or filters.</p><button type="button" id="clearFilters">Show all food</button></div>
  <noscript><p>Enable JavaScript for interactive filters and details. Ordering links remain available.</p></noscript>
- </section></main><footer class="market-footer"><div><a class="market-brand" href="/welcome"><span class="market-mark" aria-hidden="true">C</span>Canteen<span>.</span></a><p>Campus meals, made easy.</p></div><div class="footer-nav"><a href="/welcome#menu">Menu</a><a href="/login">Customer login</a><a href="/admin/login">Admin login</a></div><div class="developer-contact"><strong>Maintained by Saipur Rahman Shaon</strong><a href="mailto:shaonrahman7456@gmail.com">shaonrahman7456@gmail.com</a><a href="https://github.com/shaonrahman7456-gif" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></footer><dialog id="foodDetails" class="food-dialog" aria-labelledby="detailTitle">
+ </section></main><footer class="market-footer"><div><a class="market-brand" href="/welcome"><span class="market-mark" aria-hidden="true">C</span>Canteen<span>.</span></a><p>Campus meals, made easy.</p></div><div class="footer-nav"><a href="/welcome#menu">Menu</a><a href="/login">Customer login</a><a href="/admin/login">Admin login</a></div><div class="developer-contact"><strong>Maintained by Saipur Rahman Shaon</strong><a href="mailto:shaonrahman7456@gmail.com">shaonrahman7456@gmail.com</a><a href="https://github.com/shaonrahman7456-gif" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div><div class="footer-extra"><strong>Follow us</strong><div class="social-links"><a href="https://www.facebook.com/share/1SuV6fKNT1/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/s_h_a_o_n_21?utm_source=qr&amp;gwpx=aDEwY2JseWdjNmdv" target="_blank" rel="noopener noreferrer">Instagram</a></div><strong>Payment options</strong><div class="payment-brands"><span><img class="payment-brand" src="https://raw.githubusercontent.com/mdmubarokhosin/Bd-MFS-Logo/refs/heads/main/logos/png/bkash.png" alt="" referrerpolicy="no-referrer"> bKash</span><span><img class="payment-brand" src="https://raw.githubusercontent.com/mdmubarokhosin/Bd-MFS-Logo/refs/heads/main/logos/png/nagad.png" alt="" referrerpolicy="no-referrer"> Nagad</span></div></div></footer><dialog id="foodDetails" class="food-dialog" aria-labelledby="detailTitle">
   <button type="button" class="dialog-close" id="closeDetails" aria-label="Close food details">×</button>
   <div class="detail-layout">
     <div class="detail-photo"><img id="detailImage" src="/images/canteen-hero.jpg" alt=""></div>
@@ -44,7 +44,7 @@
       <span id="detailCategory" class="food-category-name"></span><h2 id="detailTitle">Food details</h2>
       <div class="detail-meta"><span class="market-rating" id="detailRating"></span><span class="stock" id="detailStock"></span></div>
       <p id="detailDescription"></p><div class="detail-info"><strong>Serving</strong><span>1 menu item</span><strong>Price per item</strong><span id="detailPrice"></span></div>
-      <p class="detail-note">Menu descriptions are illustrative. Ask the canteen about ingredients or allergens before ordering.</p>
+      <p id="detailSavings" class="detail-savings" hidden></p><a class="card-review" id="detailReview" href="/login" th:attr="data-logged-in=${session.user != null}">Write a review</a><p class="detail-note">Menu descriptions are illustrative. Ask the canteen about ingredients or allergens before ordering.</p>
       <form id="detailForm" th:if="${session.user != null}" action="/add-to-cart" method="post">
         <input type="hidden" name="foodId" id="detailId"><label for="detailQuantity">Quantity</label><div class="quantity-control"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input name="quantity" type="number" value="1" min="1" id="detailQuantity" required><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div>
         <button type="submit" id="detailAdd" class="button detail-buy">Add to cart <span id="detailTotal"></span></button>

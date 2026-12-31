@@ -41,6 +41,7 @@ public class FoodController {
 
     @PostMapping("/add-food")
     public String addFood(@ModelAttribute("food") Food food, @RequestParam("photo") MultipartFile photoFile) throws IOException, SQLException {
+        if (food.getOriginalPrice() != null && (food.getPrice() == null || food.getOriginalPrice() <= food.getPrice())) food.setOriginalPrice(null);
         if (!photoFile.isEmpty()) {
             byte[] bytes = photoFile.getBytes();
             Blob blob = new SerialBlob(bytes);
@@ -74,6 +75,7 @@ public class FoodController {
     public ResponseEntity<byte[]> displayImage(@RequestParam("id") long id) throws SQLException {
         Food food = foodService.getFoodById(id);
         byte[] imageBytes = null;
+        if (food == null || food.getImage() == null) return ResponseEntity.notFound().build();
         if (food.getImage() != null) {
             imageBytes = food.getImage().getBytes(1, (int) food.getImage().length());
         }
@@ -90,6 +92,7 @@ public class FoodController {
     public String updateFood(@RequestParam("foodId") Long foodId,
                              @RequestParam("name") String name,
                              @RequestParam("price") Double price,
+                             @RequestParam(value = "originalPrice", required = false) Double originalPrice,
                              @RequestParam("category") Long categoryId,
                              @RequestParam("rating") Integer rating) {
         Food food = foodService.getFoodById(foodId);
@@ -97,6 +100,7 @@ public class FoodController {
             Category category = categoryService.getCategoryById(categoryId);
             food.setName(name);
             food.setPrice(price);
+            food.setOriginalPrice(originalPrice != null && originalPrice > price ? originalPrice : null);
             food.setCategory(category);
             food.setRating(rating); // Set the new rating
             foodService.saveFood(food);

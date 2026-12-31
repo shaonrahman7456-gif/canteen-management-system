@@ -5,3 +5,6 @@ GitHub: https://github.com/shaonrahman7456-gif
 
 Original project attribution from the existing website: rb-roni (https://github.com/rb-roni).
 New user interface and sample menu photos are custom upgrades.
+
+V4 menu and hero photos are AI-generated original illustrations.
+bKash and Nagad logos: linked from https://github.com/mdmubarokhosin/Bd-MFS-Logo (brand marks belong to the respective owners).

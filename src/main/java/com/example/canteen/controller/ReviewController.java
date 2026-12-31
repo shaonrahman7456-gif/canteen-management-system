@@ -43,7 +43,9 @@ public class ReviewController {
     @GetMapping("/reviews/add/{productId}")
     public String showAddReviewPage(@PathVariable("productId") Long productId, Model model, HttpSession session) {
         User currentUser = (User) session.getAttribute("user");
+        if (currentUser == null) return "redirect:/login";
         Food product = foodService.getFoodById(productId);
+        if (product == null) return "redirect:/review-dashboard";
         model.addAttribute("product", product);
         model.addAttribute("currentUser", currentUser); // Add current user to the model
         return "add-review";
@@ -56,6 +58,8 @@ public class ReviewController {
                             @RequestParam("comment") String comment,
                             HttpSession session) {
         User currentUser = (User) session.getAttribute("user"); // Get current user from session
+        if (currentUser == null) return "redirect:/login";
+        if (rating == null || rating < 1 || rating > 5 || comment == null || comment.isBlank() || comment.length() > 250) return "redirect:/reviews/add/" + productId + "?invalid";
         Food product = foodService.getFoodById(productId); // Fetch the Food object by productId
 
         if (product != null && currentUser != null) {
@@ -63,7 +67,7 @@ public class ReviewController {
             review.setProduct(product); // Set the Food object
             review.setUser(currentUser); // Set the User object
             review.setRating(rating);
-            review.setComment(comment);
+            review.setComment(comment.trim());
             reviewService.saveReview(review);
         }
         return "redirect:/reviews";

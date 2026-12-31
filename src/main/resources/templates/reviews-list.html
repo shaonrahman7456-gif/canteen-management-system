@@ -2,10 +2,10 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reviews List | Canteen</title><link rel="stylesheet" href="/css/styles.css"><script src="/js/site.js" defer></script></head>
 <body class="customer-page reviews-list"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav><a href="/welcome">Home</a><a href="/dashboard">My account</a><a th:if="${session.admin != null}" href="/admin/dashboard">Admin dashboard</a></nav></header><main class="customer-main"><div class="container">
-        <h1>Reviews List</h1>
+        <h1>Customer reviews</h1><p>Read feedback from the canteen community.</p><p><a class="button" th:if="${session.user != null}" href="/review-dashboard">Write a review</a><a class="button" th:if="${session.user == null}" href="/login">Sign in to review</a></p><p th:if="${reviews.isEmpty()}">No reviews yet. Be the first to share your experience.</p>
         <div th:each="review : ${reviews}" class="review">
             <h3>Food: <span th:text="${review.product.name}"></span></h3>
-            <p>User: <span th:text="${review.user.username}"></span></p>
+            <p>Customer review</p>
             <div class="stars-outer">
                 <div class="stars-inner" th:style="'width:' + (${review.rating} / 5.0 * 100) + '%'"></div>
             </div>

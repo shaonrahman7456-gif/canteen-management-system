@@ -1,64 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cart</title>
-    <link rel="stylesheet" href="/css/styles.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            width: 90%;
-            margin: auto;
-            overflow: hidden;
-        }
-        .order-item {
-            border: 1px solid #ccc;
-            padding: 1em;
-            margin: 1em 0;
-            border-radius: 5px;
-            background-color: #fff;
-        }
-        .order-item h3 {
-            margin: 0 0 0.5em 0;
-        }
-        .order-item p {
-            margin: 0.5em 0;
-        }
-        .summary {
-            border: 1px solid #ccc;
-            padding: 1em;
-            margin: 2em 0;
-            border-radius: 5px;
-            background-color: #fff;
-        }
-        .summary h3 {
-            margin-top: 0;
-        }
-        .next-button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 1em 2em;
-            cursor: pointer;
-            border-radius: 5px;
-            text-align: center;
-            margin: 2em 0;
-            display: block;
-            width: 100%;
-        }
-        .next-button:hover {
-            background-color: #0056b3;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cart | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body class="customer-page cart"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart" class="active" aria-current="page">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><div class="container">
         <h1>Cart</h1>
         
         <div th:if="${order.items.isEmpty()}">
@@ -80,6 +23,5 @@
 
             <a href="/payment" class="next-button">Proceed to Payment</a>
         </div>
-    </div>
-</body>
+    </div></main></body>
 </html>

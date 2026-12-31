@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Orders</title>
-    <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body>
-    <div class="container">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage Orders | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body class="app-shell admin manage-orders"><aside class="sidebar"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><span class="side-label">Administration</span><nav aria-label="Admin navigation"><a href="/admin/dashboard">Dashboard</a><a href="/manage-food">Food management</a><a href="/view-inventory">Inventory</a><a href="/admin/orders">Orders</a><a href="/admin/user-dashboard">Users</a><a href="/reviews">Reviews</a></nav><a class="logout-link" href="/admin/logout">Sign out</a></aside><main class="workspace"><header class="workspace-header"><span>Management workspace</span><a class="text-link" href="/welcome">Home</a></header><div class="workspace-content"><div class="container">
         <h2>Manage Orders</h2>
-        <table>
+        <div class="table-scroll"><table>
             <thead>
                 <tr>
                     <th>Order ID</th>
@@ -40,11 +34,9 @@
                     </td>
                 </tr>
             </tbody>
-        </table>
+        </table></div>
     </div>
-    <div style="margin-top: 1em; text-align: center;">
-        <a href="/admin/dashboard" style="display: inline-block; padding: 0.5em 1em; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">Back to Admin Dashboard</a>
-    </div>
-    
-</body>
+    <div>
+        <a class="back-link" href="/admin/dashboard">← Back to dashboard</a>
+    </div></div></main></body>
 </html>

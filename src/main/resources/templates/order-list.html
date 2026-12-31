@@ -1,18 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order List</title>
-    <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body>
-    <div class="container">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order List | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body class="customer-page order-list"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><div class="container">
         <h2>My Orders</h2>
         
-        <!-- Display Orders -->
+        
         <div class="order-list">
-            <table>
+            <div class="table-scroll"><table>
                 <thead>
                     <tr>
                         <th>Order ID</th>
@@ -33,8 +27,7 @@
                         </td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
         </div>
-    </div>
-</body>
+    </div></main></body>
 </html>

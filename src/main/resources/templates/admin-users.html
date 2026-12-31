@@ -1,73 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Users</title>
-    <link rel="stylesheet" href="/css/styles.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            width: 90%;
-            margin: auto;
-            overflow: hidden;
-        }
-        .user {
-            border: 1px solid #ccc;
-            padding: 1em;
-            margin: 1em 0;
-            border-radius: 5px;
-            background-color: #fff;
-        }
-        .user h3 {
-            margin: 0 0 0.5em 0;
-        }
-        .user p {
-            margin: 0.5em 0;
-        }
-        .form-group {
-            margin-bottom: 1em;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5em;
-        }
-        .form-group select,
-        .form-group input {
-            width: 100%;
-            padding: 0.5em;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        .add-button,
-        .delete-button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 0.5em 1em;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-        .delete-button {
-            background-color: #dc3545;
-        }
-        .add-button:hover {
-            background-color: #0056b3;
-        }
-        .delete-button:hover {
-            background-color: #c82333;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Users | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body class="app-shell admin admin-users"><aside class="sidebar"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><span class="side-label">Administration</span><nav aria-label="Admin navigation"><a href="/admin/dashboard">Dashboard</a><a href="/manage-food">Food management</a><a href="/view-inventory">Inventory</a><a href="/admin/orders">Orders</a><a href="/admin/user-dashboard">Users</a><a href="/reviews">Reviews</a></nav><a class="logout-link" href="/admin/logout">Sign out</a></aside><main class="workspace"><header class="workspace-header"><span>Management workspace</span><a class="text-link" href="/welcome">Home</a></header><div class="workspace-content"><div class="container">
         <h1>Admin Users</h1>
-        <a href="/admin/add-user" class="add-button" style="margin-bottom: 1em;">Add New User</a>
+        <a href="/admin/add-user" class="add-button">Add New User</a>
         <div th:each="user : ${users}" class="user">
             <h3>Username: <span th:text="${user.username}"></span></h3>
             <p>Name: <span th:text="${user.name}"></span></p>
@@ -80,10 +16,9 @@
                 <button type="submit" class="delete-button">Delete User</button>
             </form>
         </div>
-        <!-- Admin Dashboard Link -->
-        <div style="margin-top: 1em; text-align: center;">
-            <a href="/admin/dashboard" style="display: inline-block; padding: 0.5em 1em; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">Back to Admin Dashboard</a>
+        
+        <div>
+            <a class="back-link" href="/admin/dashboard">← Back to dashboard</a>
         </div>
-    </div>
-</body>
+    </div></div></main></body>
 </html>

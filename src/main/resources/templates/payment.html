@@ -1,65 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment</title>
-    <link rel="stylesheet" href="/css/styles.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            width: 90%;
-            margin: auto;
-            overflow: hidden;
-        }
-        .form-group {
-            margin-bottom: 1em;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5em;
-        }
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.5em;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        .form-group textarea {
-            resize: vertical;
-        }
-        .next-button {
-            background-color: #28a745;
-            color: white;
-            border: none;
-            padding: 1em 2em;
-            cursor: pointer;
-            border-radius: 5px;
-            text-align: center;
-            display: block;
-            width: 100%;
-        }
-        .next-button:hover {
-            background-color: #218838;
-        }
-        .info-message {
-            margin-bottom: 1em;
-            font-weight: bold;
-            color: #007bff;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Payment | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body class="customer-page payment"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><div class="container">
         <h1>Payment</h1>
-        <p class="info-message">Bkash/Nagad: 012345678</p> <!-- Info Message -->
+        <p class="info-message">Bkash/Nagad: 012345678</p> 
         <form action="/confirm-order" method="post">
             <div class="form-group">
                 <label for="paymentOption">Payment Option</label>
@@ -83,6 +27,5 @@
             </div>
             <button type="submit" class="next-button">Confirm Order</button>
         </form>
-    </div>
-</body>
+    </div></main></body>
 </html>

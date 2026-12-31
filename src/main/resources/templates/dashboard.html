@@ -1,53 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Dashboard</title>
-    <link rel="stylesheet" href="/css/styles.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .dashboard-container {
-            background-color: #fff;
-            padding: 2em;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            width: 300px;
-        }
-        .dashboard-container h2 {
-            margin-bottom: 1em;
-        }
-        .dashboard-container a {
-            display: block;
-            margin: 0.5em 0;
-            padding: 0.5em;
-            background-color: #007bff;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .dashboard-container a:hover {
-            background-color: #0056b3;
-        }
-    </style>
-</head>
-<body>
-    <div class="dashboard-container">
-        <h2>Welcome, <span th:text="${user.name}"></span>!</h2>
-        <a href="/order-food">Order Food</a>
-        <a href="/order-history">My Orders</a>
-        <a href="/review-dashboard">Add Review</a>
-        <a href="/logout">Logout</a>
-    </div>
-</body>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>User Dashboard | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body class="customer-page dashboard"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard" class="active" aria-current="page">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><section class="dashboard-intro customer-intro"><div><p class="kicker">Your canteen</p><h1>Welcome, <span th:text="${user.name}">Customer</span>.</h1><p>Choose your next meal or check your orders.</p><a href="/order-food" class="button">Explore the menu →</a></div><img src="/images/canteen-hero.jpg" alt="Canteen food"></section><section class="action-grid"><a class="action-card" href="/order-food"><span class="action-icon" aria-hidden="true">M</span><span><strong>Order food</strong><small>Browse the menu and add items to your cart</small></span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="action-card" href="/view-cart"><span class="action-icon" aria-hidden="true">C</span><span><strong>Your cart</strong><small>Review your selected items</small></span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="action-card" href="/order-history"><span class="action-icon" aria-hidden="true">O</span><span><strong>My orders</strong><small>Track current and past orders</small></span><span class="card-arrow" aria-hidden="true">↗</span></a><a class="action-card" href="/review-dashboard"><span class="action-icon" aria-hidden="true">R</span><span><strong>Reviews</strong><small>Share feedback on your food</small></span><span class="card-arrow" aria-hidden="true">↗</span></a></section></main></body>
 </html>

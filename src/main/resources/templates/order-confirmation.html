@@ -1,17 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Confirmation</title>
-    <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body>
-    <div class="container">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order Confirmation | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body class="customer-page order-confirmation"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><div class="container">
         <h2>Order Confirmation</h2>
         <div class="summary">
             <h3>Order Summary</h3>
-            <table>
+            <div class="table-scroll"><table>
                 <thead>
                     <tr>
                         <th>Name</th>
@@ -26,7 +20,7 @@
                         <td th:text="${item.food.price * item.quantity}"></td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
             <p><strong>Total Price:</strong> <span th:text="${totalPrice}"></span></p>
         </div>
 
@@ -39,6 +33,5 @@
             <p><strong>Shipping Address:</strong> <span th:text="${shippingAddress}"></span></p>
             <p><strong>Order Status:</strong> <span th:text="${status}"></span></p>
         </div>
-    </div>
-</body>
+    </div></main></body>
 </html>

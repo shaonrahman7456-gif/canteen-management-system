@@ -1,61 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Reviews</title>
-    <link rel="stylesheet" href="/css/styles.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            width: 90%;
-            margin: auto;
-            overflow: hidden;
-        }
-        .review {
-            border: 1px solid #ccc;
-            padding: 1em;
-            margin: 1em 0;
-            border-radius: 5px;
-            background-color: #fff;
-        }
-        .review h3 {
-            margin: 0 0 0.5em 0;
-        }
-        .review p {
-            margin: 0.5em 0;
-        }
-        .stars-outer {
-            display: inline-block;
-            position: relative;
-            font-family: FontAwesome;
-        }
-        .stars-inner {
-            position: absolute;
-            top: 0;
-            left: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            font-family: FontAwesome;
-        }
-        .stars-outer::before {
-            content: "\f006 \f006 \f006 \f006 \f006";  /* 5 empty stars */
-            color: #ccc;
-        }
-        .stars-inner::before {
-            content: "\f005 \f005 \f005 \f005 \f005";  /* 5 filled stars */
-            color: #f8ce0b;
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-</head>
-<body>
-    <div class="container">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product Reviews | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<body class="customer-page product-reviews"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav><a href="/welcome">Home</a><a href="/dashboard">My account</a><a th:if="${session.admin != null}" href="/admin/dashboard">Admin dashboard</a></nav></header><main class="customer-main"><div class="container">
         <h1>Product Reviews</h1>
         <div th:each="review : ${reviews}" class="review">
             <h3>Product: <span th:text="${review.product.name}"></span></h3>
@@ -87,6 +33,5 @@
                 <button type="submit" class="submit-button">Submit Review</button>
             </form>
         </div>
-    </div>
-</body>
+    </div></main></body>
 </html>

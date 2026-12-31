@@ -1,23 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order History | Canteen</title><link rel="stylesheet" href="/css/styles.css"><script src="/js/site.js" defer></script></head>
-<body class="customer-page order-history"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart">Cart</a><a href="/order-history" class="active" aria-current="page">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><div class="container">
-        <h1>Order History</h1>
-
-        <div th:if="${orders.empty}">
-            <p>You have not made any orders yet. <a href="/order-food">Order some food!</a></p>
-        </div>
-
-        <div th:each="order : ${orders}" class="order">
-            <h3>Order ID: <span th:text="${order.id}"></span></h3>
-            <p>Order Date: <span th:text="${#temporals.format(order.orderDateTime, 'yyyy-MM-dd HH:mm')}"></span></p>
-            <p>Status: <span th:text="${order.status}"></span></p>
-            <p>Total Price: <span th:text="${order.totalPrice} + ' BDT'"></span></p>
-            <a th:href="@{/order-details(id=${order.id})}">View Details</a>
-        </div>
-        <div>
-            <a class="back-link" href="/dashboard">← Back to dashboard</a>
-        </div>
-        
-    </div></main></body>
-</html>
+<body class="customer-page order-history"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart">Cart</a><a href="/order-history" class="active" aria-current="page">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main history-main"><section class="dashboard-intro"><div><h1>My orders</h1><p>Track your current orders and browse order history.</p></div><a class="button" href="/order-food">Order food →</a></section>
+<div class="history-filters" id="historyFilters"><button type="button" data-order-filter="all" aria-pressed="true">All orders</button><button type="button" data-order-filter="active" aria-pressed="false">In progress</button><button type="button" data-order-filter="delivered" aria-pressed="false">Delivered</button></div>
+<div class="cart-empty" th:if="${orders.empty}"><img src="/images/menu/chicken-biryani.jpg" alt="Biryani"><h2>No orders yet</h2><a class="button" href="/order-food">Explore menu</a></div>
+<div class="history-list"><article class="history-card" th:each="order : ${orders}" th:attr="data-order-status=${order.status}"><div class="history-top"><div><h3 th:text="'Order #' + ${order.id}">Order #1</h3><p th:text="${#temporals.format(order.orderDateTime, 'dd MMM yyyy · HH:mm')}">Date</p></div><span class="status-chip" th:attr="data-status=${order.status}" th:text="${order.status}">Pending</span></div><div class="tracking-strip" th:attr="data-track-status=${order.status}"><div data-stage="0"><span>✓</span>Placed</div><div data-stage="1"><span>✓</span>Confirmed</div><div data-stage="2"><span>✓</span>Shipped</div><div data-stage="3"><span>✓</span>Delivered</div></div><div class="history-bottom"><div><small>Total order</small><strong th:text="'৳' + ${#numbers.formatDecimal(order.totalPrice ?: 0,1,2)}">৳0</strong></div><a class="button secondary" th:href="@{/order-details(id=${order.id})}">View details →</a></div></article></div><p id="historyEmpty" hidden class="empty-state">No orders match this filter.</p></main><nav class="mobile-dock" aria-label="Quick navigation"><a href="/dashboard"><span aria-hidden="true">⌂</span>Home</a><a href="/order-food"><span aria-hidden="true">▦</span>Menu</a><a href="/view-cart"><span aria-hidden="true">▣</span>Cart</a><a href="/order-history" class="dock-active" aria-current="page"><span aria-hidden="true">▤</span>Orders</a></nav><script src="/js/premium.js" defer></script></body></html>

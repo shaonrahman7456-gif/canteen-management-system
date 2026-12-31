@@ -25,19 +25,19 @@
 <main class="market-main">
   <section class="market-hero">
     <div class="market-hero-copy">
-      <h1>Good food.<br>Great <em>days.</em></h1>
-      <p>From your morning tea to a satisfying lunch, discover something delicious at your canteen.</p>
-      <div class="market-hero-actions"><a href="#menu" class="button">Explore menu <span aria-hidden="true">→</span></a><a th:if="${session.user == null}" href="/login" class="button secondary">Order now</a><a th:if="${session.user != null}" href="/order-food" class="button secondary">Order now</a></div>
+      <h1>Delicious meals.<br><em>Better days.</em></h1>
+      <p>Discover your favourite canteen meals, refreshing drinks and snacks — all in one place.</p>
+      <form class="hero-search" id="heroSearchForm"><label for="heroSearchText" class="visually-hidden">Search food</label><span aria-hidden="true">⌕</span><input type="search" id="heroSearchText" placeholder="What are you craving?"><button type="submit">Find food</button></form><div class="market-hero-actions"><a href="#menu" class="button">Explore menu <span aria-hidden="true">→</span></a><a th:if="${session.user == null}" href="/login" class="button secondary">Order now</a><a th:if="${session.user != null}" href="/order-food" class="button secondary">Order now</a></div>
     </div>
-    <div class="market-hero-art spread-art"><img class="hero-spread" src="/images/canteen-spread.jpg" alt="Canteen biryani, burger, samosas, juice, fries and cake"></div>
+    <div class="market-hero-art spread-art"><img class="hero-spread" src="/images/premium-hero.jpg" alt="Chicken biryani with mango juice and singara"></div>
   </section>
-<section class="feature-strip" aria-label="Menu highlights"><a href="#menu" data-promo="Rice &amp; Meals" class="feature-tile"><div><span>Lunch favourites</span><h2>Hearty meals</h2><strong>Browse meals →</strong></div><img src="/images/menu/grilled-chicken-rice.jpg" alt="Grilled chicken and rice"></a><a href="#menu" data-promo="Beverages" class="feature-tile drinks"><div><span>Take a refreshment break</span><h2>Cool sips</h2><strong>Browse drinks →</strong></div><img src="/images/menu/cold-coffee.jpg" alt="Iced cold coffee"></a></section><section id="categories" class="market-section">
+<section id="categories" class="market-section">
   <div class="section-heading"><div><h2>Browse categories</h2><p>Find something for every craving.</p></div><a href="#menu" class="text-link">View menu →</a></div>
   <div class="category-tiles" id="categoryTiles">
     <button class="category-tile selected" type="button" data-filter="all" aria-pressed="true"><span class="category-photo"><img src="/images/menu/chicken-biryani.jpg" alt=""></span><span>All food</span></button>
     <button class="category-tile" type="button" th:each="category : ${categories}" th:attr="data-filter=${category.name}" aria-pressed="false"><span class="category-photo"><img src="/images/canteen-hero.jpg" alt=""></span><span th:text="${category.name}">Category</span></button>
   </div>
-</section><section id="menu" class="market-section">
+</section><section class="feature-strip" aria-label="Menu highlights"><a href="#menu" data-promo="Rice &amp; Meals" class="feature-tile"><div><span>Lunch favourites</span><h2>Hearty meals</h2><strong>Browse meals →</strong></div><img src="/images/menu/grilled-chicken-rice.jpg" alt="Grilled chicken and rice"></a><a href="#menu" data-promo="Beverages" class="feature-tile drinks"><div><span>Take a refreshment break</span><h2>Cool sips</h2><strong>Browse drinks →</strong></div><img src="/images/menu/cold-coffee.jpg" alt="Iced cold coffee"></a></section><section id="menu" class="market-section">
  <div class="section-heading menu-heading"><div><h2>Explore the menu</h2><p id="resultCount" role="status" aria-live="polite">Browse available food</p></div></div>
  <div class="catalog-controls">
   <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="foodSearch" type="search" placeholder="Search food, category..." aria-label="Search menu"></label>
@@ -85,5 +85,5 @@
     </div>
   </div>
 </dialog>
-</body>
+<nav class="mobile-dock" aria-label="Quick navigation"><a href="/welcome" class="dock-active"><span aria-hidden="true">⌂</span>Home</a><a href="#menu"><span aria-hidden="true">▦</span>Menu</a><a href="/view-cart" th:if="${session.user != null}"><span aria-hidden="true">▣</span>Cart</a><a href="/login" th:if="${session.user == null}"><span aria-hidden="true">♙</span>Sign in</a><a href="/dashboard" th:if="${session.user != null}"><span aria-hidden="true">♙</span>Account</a><a href="/signup" th:if="${session.user == null}"><span aria-hidden="true">＋</span>Sign up</a></nav><script src="/js/premium.js" defer></script></body>
 </html>

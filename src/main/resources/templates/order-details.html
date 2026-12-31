@@ -11,7 +11,7 @@
         <div th:if="${order != null}">
             <h2>Order ID: <span th:text="${order.id}"></span></h2>
             <p>Order Date: <span th:text="${#temporals.format(order.orderDateTime, 'yyyy-MM-dd HH:mm')}"></span></p>
-            <p>Status: <span th:text="${order.status}"></span></p>
+            <p>Status: <span class="status-chip" th:attr="data-status=${order.status}" th:text="${order.status}"></span></p><div class="tracking-strip" th:attr="data-track-status=${order.status}"><div data-stage="0"><span>✓</span>Placed</div><div data-stage="1"><span>✓</span>Confirmed</div><div data-stage="2"><span>✓</span>Shipped</div><div data-stage="3"><span>✓</span>Delivered</div></div>
             <p>Total Price: <span th:text="${order.totalPrice} + ' BDT'"></span></p>
 
             <h3>Items:</h3>
@@ -26,5 +26,5 @@
             <a class="back-link" href="/dashboard">← Back to dashboard</a>
         </div>
         
-    </div></main></body>
+    </div></main><nav class="mobile-dock" aria-label="Quick navigation"><a href="/dashboard"><span aria-hidden="true">⌂</span>Home</a><a href="/order-food"><span aria-hidden="true">▦</span>Menu</a><a href="/view-cart"><span aria-hidden="true">▣</span>Cart</a><a href="/order-history" class="dock-active" aria-current="page"><span aria-hidden="true">▤</span>Orders</a></nav><script src="/js/premium.js" defer></script></body>
 </html>

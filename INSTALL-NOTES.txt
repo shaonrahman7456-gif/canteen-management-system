@@ -1,0 +1,10 @@
+CANTEEN PREMIUM V3
+Apply the ZIP in the project root containing pom.xml. It is cumulative from Interactive Pro V2.
+Keep existing application.properties, pom.xml, Dockerfile, database credentials and Render variables.
+If you verified Google Search Console by an HTML meta tag, copy the existing google-site-verification tag from welcome.html and restore it inside the new head after extraction.
+Before overwriting local project files, commit or back up changes. Run a local Maven build, review the git diff and then push to main.
+
+Admin dashboard displays actual database totals on authenticated dashboard requests. "Order value" sums non-cancelled orders, not verified payments/revenue; chart groups by saved order dates.
+Mobile payment references are manual; this upgrade does not integrate a payment gateway.
+Order progress shows the existing saved status when the page loads; it is not live streaming.
+The upgrade does not replace the existing authentication or checkout backend, and is not a production security audit.

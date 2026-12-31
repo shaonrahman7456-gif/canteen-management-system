@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 90%;
+            margin: auto;
+            overflow: hidden;
+        }
+        .order-item {
+            border: 1px solid #ccc;
+            padding: 1em;
+            margin: 1em 0;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        .order-item h3 {
+            margin: 0 0 0.5em 0;
+        }
+        .order-item p {
+            margin: 0.5em 0;
+        }
+        .summary {
+            border: 1px solid #ccc;
+            padding: 1em;
+            margin: 2em 0;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        .summary h3 {
+            margin-top: 0;
+        }
+        .next-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 1em 2em;
+            cursor: pointer;
+            border-radius: 5px;
+            text-align: center;
+            margin: 2em 0;
+            display: block;
+            width: 100%;
+        }
+        .next-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cart</h1>
+        
+        <div th:if="${order.items.isEmpty()}">
+            <p>Your cart is empty. <a href="/order-food">Add some food to your cart</a></p>
+        </div>
+        
+        <div th:if="${!order.items.isEmpty()}">
+            <div th:each="item : ${order.items}" class="order-item">
+                <h3 th:text="${item.food.name}"></h3>
+                <p>Quantity: <span th:text="${item.quantity}"></span></p>
+                <p>Price: <span th:text="${item.food.price} + ' BDT'"></span></p>
+                <p>Total: <span th:text="${item.totalPrice} + ' BDT'"></span></p>
+            </div>
+
+            <div class="summary">
+                <h3>Order Summary</h3>
+                <p>Total Amount: <strong th:text="${totalAmount} + ' BDT'"></strong></p>
+            </div>
+
+            <a href="/payment" class="next-button">Proceed to Payment</a>
+        </div>
+    </div>
+</body>
+</html>

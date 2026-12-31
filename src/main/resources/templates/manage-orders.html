@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Manage Orders</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Payment Option</th>
+                    <th>Reference Number</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.id}"></td>
+                    <td th:text="${order.paymentOption}"></td>
+                    <td th:text="${order.referenceNumber}"></td>
+                    <td th:text="${calculateTotalPrice(order.items)}"></td>
+                    <td>
+                        <form action="/update-order-status" method="post">
+                            <input type="hidden" name="orderId" th:value="${order.id}">
+                            <select name="status">
+                                <option value="Pending" th:selected="${order.status == 'Pending'}">Pending</option>
+                                <option value="Confirmed" th:selected="${order.status == 'Confirmed'}">Confirmed</option>
+                                <option value="Shipped" th:selected="${order.status == 'Shipped'}">Shipped</option>
+                                <option value="Delivered" th:selected="${order.status == 'Delivered'}">Delivered</option>
+                            </select>
+                            <button type="submit">Update Status</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div style="margin-top: 1em; text-align: center;">
+        <a href="/admin/dashboard" style="display: inline-block; padding: 0.5em 1em; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">Back to Admin Dashboard</a>
+    </div>
+    
+</body>
+</html>

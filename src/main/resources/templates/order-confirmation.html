@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Order Confirmation</h2>
+        <div class="summary">
+            <h3>Order Summary</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${order.items}">
+                        <td th:text="${item.food.name}"></td>
+                        <td th:text="${item.quantity}"></td>
+                        <td th:text="${item.food.price * item.quantity}"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Total Price:</strong> <span th:text="${totalPrice}"></span></p>
+        </div>
+
+        <div class="order-details">
+            <p><strong>Payment Option:</strong> <span th:text="${paymentOption}"></span></p>
+            <div th:if="${paymentOption == 'onlinePayment'}">
+                <p><strong>Reference Number:</strong> <span th:text="${referenceNumber}"></span></p>
+            </div>
+            <p><strong>Additional Message:</strong> <span th:text="${additionalMessage}"></span></p>
+            <p><strong>Shipping Address:</strong> <span th:text="${shippingAddress}"></span></p>
+            <p><strong>Order Status:</strong> <span th:text="${status}"></span></p>
+        </div>
+    </div>
+</body>
+</html>

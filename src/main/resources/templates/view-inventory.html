@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Inventory</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Inventory</h2>
+        <form action="/foods-by-category" method="get">
+            <label for="category">Filter by Category:</label>
+            <select id="category" name="categoryId">
+                <option value="" disabled selected>Select Category</option>
+                <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+            </select>
+            <button type="submit">Filter</button>
+        </form>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Stock</th>
+                    <th>Price</th>
+                    <th>Rating</th>
+                    <th>Photo</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="food : ${foods}">
+                    <td th:text="${food.id}"></td>
+                    <td th:text="${food.name}"></td>
+                    <td th:text="${food.stock}"></td>
+                    <td th:text="${food.price}"></td>
+                    <td th:text="${food.rating}"></td>
+                    <td>
+                        <img th:src="@{'/display-image?id=' + ${food.id}}" alt="Food Image" width="50" height="50">
+                    </td>
+                    <td th:text="${food.category.name}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div style="margin-top: 1em; text-align: center;">
+        <a href="/admin/dashboard" style="display: inline-block; padding: 0.5em 1em; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">Back to Admin Dashboard</a>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Canteen Management</title>
+    <style>
+        /* Set background image */
+        body {
+            background-image: url('https://thumbs.dreamstime.com/b/high-school-students-wearing-uniform-being-served-food-canteen-high-school-students-wearing-uniform-being-served-food-134207401.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6); /* Adds a dark overlay */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 15px;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .admin-btn {
+            background-color: #dc3545;
+        }
+
+        .admin-btn:hover {
+            background-color: #a71d2a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Canteen Management System</h1>
+        <p>Please select your login type:</p>
+
+        <a href="/admin/login" class="btn admin-btn">Login as Admin</a>
+        <a href="/login" class="btn">Login as User</a>
+    </div>
+</body>
+<footer style="background-color: #222; color: white; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%;">
+    <p>Project by <strong>rb-roni</strong> | 
+        <a href="https://github.com/rb-roni" target="_blank" style="color: #0dcaf0; text-decoration: none;">
+            GitHub Link
+        </a>
+    </p>
+</footer>
+</html>

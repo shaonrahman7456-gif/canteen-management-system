@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Food</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 90%;
+            margin: auto;
+            overflow: hidden;
+        }
+        .category-section {
+            margin-bottom: 2em;
+        }
+        .category-title {
+            font-size: 1.5em;
+            margin-bottom: 1em;
+        }
+        .food-item {
+            border: 1px solid #ccc;
+            padding: 1em;
+            margin: 1em 0;
+            border-radius: 5px;
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .food-item h3 {
+            margin: 0 0 0.5em 0;
+        }
+        .food-item p {
+            margin: 0.5em 0;
+        }
+        .food-item img {
+            border-radius: 5px;
+            width: 100px;
+            height: 100px;
+        }
+        .food-item button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.5em 1em;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .food-item button:hover {
+            background-color: #218838;
+        }
+        .cart-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5em 1em;
+            cursor: pointer;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 1em;
+            display: block;
+        }
+        .cart-button:hover {
+            background-color: #0056b3;
+        }
+        .stars-outer {
+            display: inline-block;
+            position: relative;
+            font-family: FontAwesome;
+        }
+        .stars-inner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            font-family: FontAwesome;
+        }
+        .stars-outer::before {
+            content: "\f006 \f006 \f006 \f006 \f006";  /* 5 empty stars */
+            color: #ccc;
+        }
+        .stars-inner::before {
+            content: "\f005 \f005 \f005 \f005 \f005";  /* 5 filled stars */
+            color: #f8ce0b;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Order Food</h1>
+
+        <form action="/order-food" method="get">
+            <label for="category">Filter by Category:</label>
+            <select id="category" name="categoryId">
+                <option value="" disabled selected>Select Category</option>
+                <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+            </select>
+            <button type="submit">Filter</button>
+        </form>
+
+        <a href="/view-cart" class="cart-button">View Cart</a> <!-- Cart Button -->
+
+        <div th:each="entry : ${foodsByCategory}" class="category-section">
+            <h2 class="category-title" th:text="${entry.key.name}"></h2>
+            <div th:each="food : ${entry.value}">
+                <div class="food-item">
+                    <div>
+                        <h3 th:text="${food.name}"></h3>
+                        <img th:src="@{'/display-image?id=' + ${food.id}}" alt="Food Image">
+                        <p th:text="${food.price} + ' BDT'"></p>
+                        <!-- Star Rating -->
+                        <div class="stars-outer">
+                            <div class="stars-inner" th:style="'width:' + (${food.rating} / 5.0 * 100) + '%'"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <form action="/add-to-cart" method="post">
+                            <label for="quantity" style="margin-right: 10px;">Quantity:</label>
+                            <input type="number" id="quantity" name="quantity" value="1" min="1">
+                            <input type="hidden" name="foodId" th:value="${food.id}">
+                            <button type="submit">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 1em; text-align: center;">
+            <a href="/dashboard" style="display: inline-block; padding: 0.5em 1em; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">
+                Back to Dashboard
+            </a>
+        </div>
+        
+    </div>
+</body>
+</html>

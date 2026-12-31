@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 90%;
+            margin: auto;
+            overflow: hidden;
+        }
+        .order-item {
+            border: 1px solid #ccc;
+            padding: 1em;
+            margin: 1em 0;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        .order-item h3 {
+            margin: 0 0 0.5em 0;
+        }
+        .order-item p {
+            margin: 0.5em 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Order Details</h1>
+        
+        <div th:if="${order == null}">
+            <p>Order not found. <a href="/order-history">Back to Order History</a></p>
+        </div>
+        
+        <div th:if="${order != null}">
+            <h2>Order ID: <span th:text="${order.id}"></span></h2>
+            <p>Order Date: <span th:text="${#temporals.format(order.orderDateTime, 'yyyy-MM-dd HH:mm')}"></span></p>
+            <p>Status: <span th:text="${order.status}"></span></p>
+            <p>Total Price: <span th:text="${order.totalPrice} + ' BDT'"></span></p>
+
+            <h3>Items:</h3>
+            <div th:each="item : ${order.items}" class="order-item">
+                <h3 th:text="${item.food.name}"></h3>
+                <p>Quantity: <span th:text="${item.quantity}"></span></p>
+                <p>Price: <span th:text="${item.food.price} + ' BDT'"></span></p>
+                <p>Total: <span th:text="${item.totalPrice} + ' BDT'"></span></p>
+            </div>
+        </div>
+        <div style="margin-top: 1em; text-align: center;">
+            <a href="/dashboard" style="display: inline-block; padding: 0.5em 1em; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">
+                Back to Dashboard
+            </a>
+        </div>
+        
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Summary</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Cart Summary</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="entry : ${cart}">
+                    <td th:text="${foodsMap[entry.key].name}"></td>
+                    <td th:text="${entry.value}"></td>
+                    <td th:text="${foodsMap[entry.key].price * entry.value}"></td>
+                </tr>
+            </tbody>
+        </table>
+        <p><strong>Total Price:</strong> <span th:text="${totalPrice}"></span></p>
+        <a href="/payment"><button>Proceed to Payment</button></a>
+    </div>
+    <div style="margin-top: 1em; text-align: center;">
+        <a href="/dashboard" style="display: inline-block; padding: 0.5em 1em; background-color: #007bff; color: #fff; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">Back to Dashboard</a>
+    </div>
+</body>
+</html>

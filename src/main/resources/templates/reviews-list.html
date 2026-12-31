@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reviews List | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reviews List | Canteen</title><link rel="stylesheet" href="/css/styles.css"><script src="/js/site.js" defer></script></head>
 <body class="customer-page reviews-list"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav><a href="/welcome">Home</a><a href="/dashboard">My account</a><a th:if="${session.admin != null}" href="/admin/dashboard">Admin dashboard</a></nav></header><main class="customer-main"><div class="container">
         <h1>Reviews List</h1>
         <div th:each="review : ${reviews}" class="review">

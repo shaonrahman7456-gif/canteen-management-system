@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review Dashboard | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review Dashboard | Canteen</title><link rel="stylesheet" href="/css/styles.css"><script src="/js/site.js" defer></script></head>
 <body class="customer-page review-dashboard"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard" class="active" aria-current="page">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><div class="container">
         <h2>Review Dashboard</h2>
         <a href="/reviews">See Reviews</a>
         <h3>Add Review for a Product</h3>
-        <ul>
-            <li th:each="product : ${products}">
-                <a th:href="@{/reviews/add/{id}(id=${product.id})}" th:text="${product.name}"></a>
-            </li>
-        </ul>
+        <div class="review-food-grid">
+            <a class="review-food-tile" th:each="product : ${products}" th:href="@{/reviews/add/{id}(id=${product.id})}"><img th:src="@{/display-image(id=${product.id})}" th:alt="${product.name}" loading="lazy"><strong th:text="${product.name}"></strong><span>Write review →</span></a>
+        </div>
         <div>
             <a class="back-link" href="/dashboard">← Back to dashboard</a>
         </div>

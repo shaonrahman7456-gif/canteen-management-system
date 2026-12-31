@@ -1,27 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cart | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
-<body class="customer-page cart"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart" class="active" aria-current="page">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><div class="container">
-        <h1>Cart</h1>
-        
-        <div th:if="${order.items.isEmpty()}">
-            <p>Your cart is empty. <a href="/order-food">Add some food to your cart</a></p>
-        </div>
-        
-        <div th:if="${!order.items.isEmpty()}">
-            <div th:each="item : ${order.items}" class="order-item">
-                <h3 th:text="${item.food.name}"></h3>
-                <p>Quantity: <span th:text="${item.quantity}"></span></p>
-                <p>Price: <span th:text="${item.food.price} + ' BDT'"></span></p>
-                <p>Total: <span th:text="${item.totalPrice} + ' BDT'"></span></p>
-            </div>
-
-            <div class="summary">
-                <h3>Order Summary</h3>
-                <p>Total Amount: <strong th:text="${totalAmount} + ' BDT'"></strong></p>
-            </div>
-
-            <a href="/payment" class="next-button">Proceed to Payment</a>
-        </div>
-    </div></main></body>
-</html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cart | Canteen</title><link rel="stylesheet" href="/css/styles.css"><script src="/js/site.js" defer></script></head>
+<body class="customer-page cart"><header class="customer-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav aria-label="Customer navigation"><a href="/dashboard">Dashboard</a><a href="/order-food">Order food</a><a href="/view-cart" class="active" aria-current="page">Cart</a><a href="/order-history">My orders</a><a href="/review-dashboard">Reviews</a></nav><a class="logout-link" href="/logout">Sign out</a></header><main class="customer-main"><section class="dashboard-intro"><div><h1>Your cart</h1><p>Review your meals before checking out.</p></div><a class="button secondary" href="/order-food">Continue shopping</a></section>
+ <div class="cart-empty panel" th:if="${order.items.isEmpty()}"><img src="/images/menu/chicken-burger.jpg" alt="Chicken burger"><h2>Your cart is empty</h2><p>Find something delicious in the menu.</p><a class="button" href="/order-food">Explore menu →</a></div>
+ <div class="cart-layout" th:if="${!order.items.isEmpty()}"><section class="cart-list"><h2>Selected meals</h2>
+ <article class="cart-row" th:each="item : ${order.items}"><img th:src="@{/display-image(id=${item.food.id})}" th:alt="${item.food.name}"><div><h3 th:text="${item.food.name}">Food</h3><p th:text="'Quantity: ' + ${item.quantity}">Quantity</p><p th:text="'৳' + ${#numbers.formatDecimal(item.food.price,1,2)} + ' each'">Price</p></div><strong th:text="'৳' + ${#numbers.formatDecimal(item.totalPrice,1,2)}">৳0</strong></article></section>
+ <aside class="cart-total"><h2>Order summary</h2><div class="cart-total-line"><span>Total amount</span><strong th:text="'৳' + ${#numbers.formatDecimal(totalAmount,1,2)}">৳0</strong></div><a href="/payment" class="button">Proceed to payment →</a><a href="/order-food" class="text-link">Add more food</a></aside></div></main><footer class="market-footer"><div><a class="market-brand" href="/welcome"><span class="market-mark" aria-hidden="true">C</span>Canteen<span>.</span></a><p>Campus meals, made easy.</p></div><div class="footer-nav"><a href="/welcome#menu">Menu</a><a href="/login">Customer login</a><a href="/admin/login">Admin login</a></div><div class="developer-contact"><strong>Maintained by Saipur Rahman Shaon</strong><a href="mailto:shaonrahman7456@gmail.com">shaonrahman7456@gmail.com</a><a href="https://github.com/shaonrahman7456-gif" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></footer></body></html>

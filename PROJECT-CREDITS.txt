@@ -1,0 +1,7 @@
+Canteen Management System
+Site maintainer: Saipur Rahman Shaon
+Email: shaonrahman7456@gmail.com
+GitHub: https://github.com/shaonrahman7456-gif
+
+Original project attribution from the existing website: rb-roni (https://github.com/rb-roni).
+New user interface and sample menu photos are custom upgrades.

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Orders | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Orders | Canteen</title><link rel="stylesheet" href="/css/styles.css"><script src="/js/site.js" defer></script></head>
 <body class="app-shell admin admin-orders"><aside class="sidebar"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><span class="side-label">Administration</span><nav aria-label="Admin navigation"><a href="/admin/dashboard">Dashboard</a><a href="/manage-food">Food management</a><a href="/view-inventory">Inventory</a><a href="/admin/orders" class="active" aria-current="page">Orders</a><a href="/admin/user-dashboard">Users</a><a href="/reviews">Reviews</a></nav><a class="logout-link" href="/admin/logout">Sign out</a></aside><main class="workspace"><header class="workspace-header"><span>Management workspace</span><a class="text-link" href="/welcome">Home</a></header><div class="workspace-content"><div class="container">
         <h1>Admin Orders</h1>
         <div th:each="order : ${orders}" class="order">
@@ -12,11 +12,11 @@
             <p>Additional Information: <span th:text="${order.additionalMessage} ?: 'N/A'"></span></p>
             <p>Shipping Address: <span th:text="${order.shippingAddress}"></span></p>
             <h4>Ordered Items:</h4>
-            <div th:each="item : ${order.items}" class="order-item">
+            <div th:each="item : ${order.items}" class="order-item order-item-photo"><img th:src="@{/display-image(id=${item.food.id})}" th:alt="${item.food.name}" loading="lazy"><div>
                 <p>Food: <span th:text="${item.food.name}"></span></p>
                 <p>Quantity: <span th:text="${item.quantity}"></span></p>
                 <p>Price: <span th:text="${item.food.price} + ' BDT'"></span></p>
-                <p>Total: <span th:text="${item.totalPrice} + ' BDT'"></span></p>
+                <p>Total: <span th:text="${item.totalPrice} + ' BDT'"></span></p></div>
             </div>
             <div class="form-group">
                 <label for="status">Update Status:</label>

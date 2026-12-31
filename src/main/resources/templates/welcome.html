@@ -7,7 +7,7 @@
   <title>Canteen — Fresh food, made easy</title>
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/catalog.js" defer></script>
-</head>
+<script src="/js/site.js" defer></script></head>
 <body class="market-page">
 <header class="market-header">
   <a class="market-brand" href="/welcome"><span class="market-mark" aria-hidden="true">C</span>Canteen<span>.</span></a>
@@ -29,40 +29,61 @@
       <p>From your morning tea to a satisfying lunch, discover something delicious at your canteen.</p>
       <div class="market-hero-actions"><a href="#menu" class="button">Explore menu <span aria-hidden="true">→</span></a><a th:if="${session.user == null}" href="/login" class="button secondary">Order now</a><a th:if="${session.user != null}" href="/order-food" class="button secondary">Order now</a></div>
     </div>
-    <div class="market-hero-art">
-      <img class="main-dish" src="/images/menu/chicken-biryani.jpg" alt="Chicken biryani with fragrant rice">
-      <div class="hero-dish-small"><img src="/images/menu/chicken-burger.jpg" alt="Chicken burger"></div>
-      <div class="hero-dish-tiny"><img src="/images/menu/mango-juice.jpg" alt="Fresh mango juice"></div>
-    </div>
+    <div class="market-hero-art spread-art"><img class="hero-spread" src="/images/canteen-spread.jpg" alt="Canteen biryani, burger, samosas, juice, fries and cake"></div>
   </section>
-  <section id="categories" class="market-section">
-    <div class="section-heading"><div><h2>Find your favourite</h2><p>Browse by category</p></div><a href="#menu" class="text-link">View full menu →</a></div>
-    <div class="category-tiles" id="categoryTiles">
-      <button class="category-tile selected" type="button" data-filter="all" aria-pressed="true"><span class="all-category-symbol" aria-hidden="true">✦</span><span>All food</span></button>
-      <button class="category-tile" type="button" th:each="category : ${categories}" th:attr="data-filter=${category.name}" aria-pressed="false"><span class="category-photo" aria-hidden="true"></span><span th:text="${category.name}">Category</span></button>
+<section class="feature-strip" aria-label="Menu highlights"><a href="#menu" data-promo="Rice &amp; Meals" class="feature-tile"><div><span>Lunch favourites</span><h2>Hearty meals</h2><strong>Browse meals →</strong></div><img src="/images/menu/grilled-chicken-rice.jpg" alt="Grilled chicken and rice"></a><a href="#menu" data-promo="Beverages" class="feature-tile drinks"><div><span>Take a refreshment break</span><h2>Cool sips</h2><strong>Browse drinks →</strong></div><img src="/images/menu/cold-coffee.jpg" alt="Iced cold coffee"></a></section><section id="categories" class="market-section">
+  <div class="section-heading"><div><h2>Browse categories</h2><p>Find something for every craving.</p></div><a href="#menu" class="text-link">View menu →</a></div>
+  <div class="category-tiles" id="categoryTiles">
+    <button class="category-tile selected" type="button" data-filter="all" aria-pressed="true"><span class="category-photo"><img src="/images/menu/chicken-biryani.jpg" alt=""></span><span>All food</span></button>
+    <button class="category-tile" type="button" th:each="category : ${categories}" th:attr="data-filter=${category.name}" aria-pressed="false"><span class="category-photo"><img src="/images/canteen-hero.jpg" alt=""></span><span th:text="${category.name}">Category</span></button>
+  </div>
+</section><section id="menu" class="market-section">
+ <div class="section-heading menu-heading"><div><h2>Explore the menu</h2><p id="resultCount" role="status" aria-live="polite">Browse available food</p></div></div>
+ <div class="catalog-controls">
+  <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="foodSearch" type="search" placeholder="Search food, category..." aria-label="Search menu"></label>
+  <label class="catalog-sort"><span>Sort by</span><select id="foodSort"><option value="default">Default</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Highest rating</option><option value="name">Name A–Z</option></select></label>
+  <label class="catalog-toggle"><input type="checkbox" id="inStock"> In stock</label>
+  <button type="button" class="catalog-fav-filter" id="savedOnly" aria-pressed="false">♡ Saved <span id="savedCount">0</span></button>
+</div>
+ <div class="market-grid" id="foodGrid"><article class="market-food" th:each="food : ${foods}" th:attr="data-id=${food.id},data-name=${food.name},data-category=${food.category.name},data-price=${food.price},data-stock=${food.stock},data-rating=${food.rating}">
+  <div class="market-photo">
+    <button type="button" class="photo-details" data-details th:attr="aria-label='View details for ' + ${food.name}"><img th:src="@{/display-image(id=${food.id})}" th:alt="${food.name}" loading="lazy"></button>
+    <button type="button" class="favorite-button" data-favorite aria-pressed="false" th:attr="aria-label='Save ' + ${food.name}">♡</button>
+    <span class="market-stock" th:if="${food.stock le 0}">Sold out</span>
+  </div>
+  <div class="market-food-detail">
+    <div class="food-category-name" th:text="${food.category.name}">Category</div>
+    <h3><button type="button" class="food-detail-name" data-details th:text="${food.name}">Food</button></h3>
+    <p class="food-description" data-description></p>
+    <div class="food-availability" th:classappend="${food.stock le 0} ? ' is-sold-out' : ''" th:text="${food.stock gt 0} ? ${food.stock} + ' available' : 'Sold out'">Available</div>
+    <div class="market-food-bottom"><strong th:text="'৳' + ${#numbers.formatDecimal(food.price,1,2)}">৳120</strong><span class="market-rating">★ <span th:text="${food.rating}">5</span></span></div>
+    <div class="card-actions"><button class="details-link" type="button" data-details>Details</button>
+      <form th:if="${session.user != null and food.stock gt 0}" action="/add-to-cart" method="post"><input type="hidden" name="foodId" th:value="${food.id}"><input type="hidden" name="quantity" value="1"><button type="submit" class="market-order-btn">Add +</button></form>
+      <a th:if="${session.user == null and food.stock gt 0}" class="market-order-btn" href="/login">Order →</a>
+      <button th:if="${food.stock le 0}" disabled class="market-order-btn">Unavailable</button>
     </div>
-  </section>
-  <section id="menu" class="market-section">
-    <div class="section-heading menu-heading"><div><h2>Explore the menu</h2><p id="resultCount" role="status" aria-live="polite">Browse available food</p></div>
-      <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="foodSearch" type="search" placeholder="Search food or category" aria-label="Search food or category"></label>
+  </div>
+</article></div>
+ <div class="empty-state" id="catalogEmpty" hidden><h2>No matching food</h2><p>Try changing your search or filters.</p><button type="button" id="clearFilters">Show all food</button></div>
+ <noscript><p>Enable JavaScript for interactive filters and details. Ordering links remain available.</p></noscript>
+ </section></main>
+<footer class="market-footer"><div><a class="market-brand" href="/welcome"><span class="market-mark" aria-hidden="true">C</span>Canteen<span>.</span></a><p>Campus meals, made easy.</p></div><div class="footer-nav"><a href="/welcome#menu">Menu</a><a href="/login">Customer login</a><a href="/admin/login">Admin login</a></div><div class="developer-contact"><strong>Maintained by Saipur Rahman Shaon</strong><a href="mailto:shaonrahman7456@gmail.com">shaonrahman7456@gmail.com</a><a href="https://github.com/shaonrahman7456-gif" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></footer><dialog id="foodDetails" class="food-dialog" aria-labelledby="detailTitle">
+  <button type="button" class="dialog-close" id="closeDetails" aria-label="Close food details">×</button>
+  <div class="detail-layout">
+    <div class="detail-photo"><img id="detailImage" src="/images/canteen-hero.jpg" alt=""></div>
+    <div class="detail-copy">
+      <span id="detailCategory" class="food-category-name"></span><h2 id="detailTitle">Food details</h2>
+      <div class="detail-meta"><span class="market-rating" id="detailRating"></span><span class="stock" id="detailStock"></span></div>
+      <p id="detailDescription"></p><div class="detail-info"><strong>Serving</strong><span>1 menu item</span><strong>Price per item</strong><span id="detailPrice"></span></div>
+      <p class="detail-note">Menu descriptions are illustrative. Ask the canteen about ingredients or allergens before ordering.</p>
+      <form id="detailForm" th:if="${session.user != null}" action="/add-to-cart" method="post">
+        <input type="hidden" name="foodId" id="detailId"><label for="detailQuantity">Quantity</label><div class="quantity-control"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input name="quantity" type="number" value="1" min="1" id="detailQuantity" required><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div>
+        <button type="submit" id="detailAdd" class="button detail-buy">Add to cart <span id="detailTotal"></span></button>
+      </form>
+      <a id="detailLogin" th:if="${session.user == null}" href="/login" class="button detail-buy">Sign in to order →</a>
+      <p id="detailUnavailable" hidden>Currently unavailable.</p>
     </div>
-    <div class="market-grid" id="foodGrid">
-      <article class="market-food" th:each="food : ${foods}" th:attr="data-name=${food.name},data-category=${food.category.name}" >
-        <div class="market-photo"><img th:src="@{/display-image(id=${food.id})}" th:alt="${food.name}" loading="lazy"><span class="market-stock" th:if="${food.stock le 0}">Sold out</span></div>
-        <div class="market-food-detail">
-          <div class="food-category-name" th:text="${food.category.name}">Category</div>
-          <h3 th:text="${food.name}">Food</h3>
-          <div class="market-food-bottom"><strong th:text="'৳' + ${#numbers.formatDecimal(food.price,1,2)}">৳120</strong><span class="market-rating">★ <span th:text="${food.rating}">5</span></span></div>
-          <form th:if="${session.user != null and food.stock gt 0}" action="/add-to-cart" method="post"><input type="hidden" name="foodId" th:value="${food.id}"><input type="hidden" name="quantity" value="1"><button type="submit" class="market-order-btn">Add to cart +</button></form>
-          <a th:if="${session.user == null and food.stock gt 0}" class="market-order-btn" href="/login">Order now <span aria-hidden="true">→</span></a>
-          <button th:if="${food.stock le 0}" disabled class="market-order-btn">Unavailable</button>
-        </div>
-      </article>
-    </div>
-    <div class="empty-state" id="catalogEmpty" hidden><h2>No matching food</h2><p>Try a different search or category.</p><button type="button" id="clearFilters">Show all food</button></div>
-    <noscript><p>All food items are shown. Sign in to place an order.</p></noscript>
-  </section>
-</main>
-<footer class="market-footer"><div><a class="market-brand" href="/welcome"><span class="market-mark" aria-hidden="true">C</span>Canteen<span>.</span></a><p>Order from your canteen.</p></div><div><a href="#menu">Menu</a><a href="/login">Customer login</a><a href="/admin/login">Admin login</a></div><span>Original project by <a href="https://github.com/rb-roni" target="_blank" rel="noopener">rb-roni</a></span></footer>
+  </div>
+</dialog>
 </body>
 </html>

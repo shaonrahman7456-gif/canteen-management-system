@@ -1,5 +1,68 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Welcome to Canteen Management | Canteen</title><link rel="stylesheet" href="/css/styles.css"></head>
-<body class="welcome-page"><header class="public-header"><a class="brand" href="/welcome"><span class="brand-mark" aria-hidden="true">C</span><span>Canteen<span class="brand-dot">.</span></span></a><nav><a class="text-link" href="/admin/login">Admin login</a><a class="button button-small" href="/login">Sign in</a></nav></header><main class="welcome-layout"><section class="welcome-copy"><h1>Good food.<br><em>Easy ordering.</em></h1><p>Browse the canteen menu, place your order and keep track of it from one simple account.</p><div class="hero-actions"><a href="/login" class="button">Order food <span aria-hidden="true">→</span></a><a href="/signup" class="button secondary">Create account</a></div><div class="admin-access"><div><strong>Managing the canteen?</strong><p>Manage food, orders, inventory and users.</p></div><a href="/admin/login" class="text-link">Admin login →</a></div></section><figure class="welcome-photo"><img src="/images/canteen-hero.jpg" alt="Freshly served rice in an earthenware bowl"></figure></main><footer class="public-footer"><span>Canteen Management System</span><span>Original project by <a href="https://github.com/rb-roni" rel="noopener" target="_blank">rb-roni</a></span></footer></body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf6">
+  <title>Canteen — Fresh food, made easy</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/catalog.js" defer></script>
+</head>
+<body class="market-page">
+<header class="market-header">
+  <a class="market-brand" href="/welcome"><span class="market-mark" aria-hidden="true">C</span>Canteen<span>.</span></a>
+  <nav aria-label="Main navigation">
+    <a href="/welcome" class="current">Home</a><a href="#menu">Menu</a><a href="#categories">Categories</a>
+  </nav>
+  <div class="market-account">
+    <a class="market-admin" href="/admin/login">Admin</a>
+    <a class="button secondary market-login" th:if="${session.user == null}" href="/login">Sign in</a>
+    <a class="button" th:if="${session.user == null}" href="/signup">Sign up</a>
+    <a class="button secondary" th:if="${session.user != null}" href="/dashboard">My account</a>
+    <a class="button" th:if="${session.user != null}" href="/view-cart">My cart</a>
+  </div>
+</header>
+<main class="market-main">
+  <section class="market-hero">
+    <div class="market-hero-copy">
+      <h1>Good food.<br>Great <em>days.</em></h1>
+      <p>From your morning tea to a satisfying lunch, discover something delicious at your canteen.</p>
+      <div class="market-hero-actions"><a href="#menu" class="button">Explore menu <span aria-hidden="true">→</span></a><a th:if="${session.user == null}" href="/login" class="button secondary">Order now</a><a th:if="${session.user != null}" href="/order-food" class="button secondary">Order now</a></div>
+    </div>
+    <div class="market-hero-art">
+      <img class="main-dish" src="/images/menu/chicken-biryani.jpg" alt="Chicken biryani with fragrant rice">
+      <div class="hero-dish-small"><img src="/images/menu/chicken-burger.jpg" alt="Chicken burger"></div>
+      <div class="hero-dish-tiny"><img src="/images/menu/mango-juice.jpg" alt="Fresh mango juice"></div>
+    </div>
+  </section>
+  <section id="categories" class="market-section">
+    <div class="section-heading"><div><h2>Find your favourite</h2><p>Browse by category</p></div><a href="#menu" class="text-link">View full menu →</a></div>
+    <div class="category-tiles" id="categoryTiles">
+      <button class="category-tile selected" type="button" data-filter="all" aria-pressed="true"><span class="all-category-symbol" aria-hidden="true">✦</span><span>All food</span></button>
+      <button class="category-tile" type="button" th:each="category : ${categories}" th:attr="data-filter=${category.name}" aria-pressed="false"><span class="category-photo" aria-hidden="true"></span><span th:text="${category.name}">Category</span></button>
+    </div>
+  </section>
+  <section id="menu" class="market-section">
+    <div class="section-heading menu-heading"><div><h2>Explore the menu</h2><p id="resultCount" role="status" aria-live="polite">Browse available food</p></div>
+      <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="foodSearch" type="search" placeholder="Search food or category" aria-label="Search food or category"></label>
+    </div>
+    <div class="market-grid" id="foodGrid">
+      <article class="market-food" th:each="food : ${foods}" th:attr="data-name=${food.name},data-category=${food.category.name}" >
+        <div class="market-photo"><img th:src="@{/display-image(id=${food.id})}" th:alt="${food.name}" loading="lazy"><span class="market-stock" th:if="${food.stock le 0}">Sold out</span></div>
+        <div class="market-food-detail">
+          <div class="food-category-name" th:text="${food.category.name}">Category</div>
+          <h3 th:text="${food.name}">Food</h3>
+          <div class="market-food-bottom"><strong th:text="'৳' + ${#numbers.formatDecimal(food.price,1,2)}">৳120</strong><span class="market-rating">★ <span th:text="${food.rating}">5</span></span></div>
+          <form th:if="${session.user != null and food.stock gt 0}" action="/add-to-cart" method="post"><input type="hidden" name="foodId" th:value="${food.id}"><input type="hidden" name="quantity" value="1"><button type="submit" class="market-order-btn">Add to cart +</button></form>
+          <a th:if="${session.user == null and food.stock gt 0}" class="market-order-btn" href="/login">Order now <span aria-hidden="true">→</span></a>
+          <button th:if="${food.stock le 0}" disabled class="market-order-btn">Unavailable</button>
+        </div>
+      </article>
+    </div>
+    <div class="empty-state" id="catalogEmpty" hidden><h2>No matching food</h2><p>Try a different search or category.</p><button type="button" id="clearFilters">Show all food</button></div>
+    <noscript><p>All food items are shown. Sign in to place an order.</p></noscript>
+  </section>
+</main>
+<footer class="market-footer"><div><a class="market-brand" href="/welcome"><span class="market-mark" aria-hidden="true">C</span>Canteen<span>.</span></a><p>Order from your canteen.</p></div><div><a href="#menu">Menu</a><a href="/login">Customer login</a><a href="/admin/login">Admin login</a></div><span>Original project by <a href="https://github.com/rb-roni" target="_blank" rel="noopener">rb-roni</a></span></footer>
+</body>
 </html>
